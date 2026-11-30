@@ -44,7 +44,7 @@ class Escena:
                 t = args.index("--trabajadores")
                 try:
                     if t+1 >= len(args):
-                        raise TrabajadoresError()
+                        raise TrabajadoresError("No se ingreso el número de trabajadores")
                     numTrabajadores = int(args[t+1])
                     if numTrabajadores < 1:
                         raise TrabajadoresError("Número invalido, porfavor ingresar números positivos mayores a 1 dentro de la capacidad de su dispositivo")
@@ -103,28 +103,35 @@ class Escena:
                 esf = []
                 pln = []
                 for i in range(len(obj)):
-                    if obj[i]['tipo'] == "esfera":
-                        centro = Vector(obj[i]['centro'][0], obj[i]['centro'][1], obj[i]['centro'][2])
-                        radio = obj[i]['radio']
-                        try:
-                            radio = int(radio)
-                        except EntradaError:
-                            print("El radio debe ser un número")
-                            return None
-                        if radio < 0:
-                            raise EntradaError("La esfera debe de tener radio positivo")
-                        color = obj[i]['color']
-                        if color < 0 or color > 1:
-                            raise EntradaError("El color debe estar entre intervalos de 0 a 1")
-                        esf.append(Esfera(centro, radio, color))
-                    if obj[i]['tipo'] == "plano":
-                        punto = Vector(obj[i]['punto'][0], obj[i]['punto'][1], obj[i]['punto'][2])
-                        normal = Vector(obj[i]['normal'][0], obj[i]['normal'][1], obj[i]['normal'][2])
-                        normal = normal.normalizar()
-                        color = obj[i]['color']
-                        if color < 0 or color > 1:
-                            raise EntradaError("El color debe estar entre intervalos de 0 a 1")
-                        pln.append(Plano(punto, normal, color))
+                    if obj[i]['tipo'] == "esfera" or obj[i]['tipo'] == "plano":
+                        if obj[i]['tipo'] == "esfera":
+                            centro = Vector(obj[i]['centro'][0], obj[i]['centro'][1], obj[i]['centro'][2])
+                            radio = obj[i]['radio']
+                            try:
+                                radio = int(radio)
+                            except EntradaError:
+                                print("El radio debe ser un número")
+                                return None
+                            if radio < 0:
+                                raise EntradaError("La esfera debe de tener radio positivo")
+                            color = obj[i]['color']
+                            for j in color:
+                                c = float(j)
+                                if c < 0.0 or c > 1.0:
+                                    raise EntradaError("El color debe estar entre intervalos de 0 a 1")
+                            esf.append(Esfera(centro, radio, color))
+                        if obj[i]['tipo'] == "plano":
+                            punto = Vector(obj[i]['punto'][0], obj[i]['punto'][1], obj[i]['punto'][2])
+                            normal = Vector(obj[i]['normal'][0], obj[i]['normal'][1], obj[i]['normal'][2])
+                            normal = normal.normalizar()
+                            color = obj[i]['color']
+                            for j in color:
+                                c = float(j)
+                                if c < 0.0 or c > 1.0:
+                                    raise EntradaError("El color debe estar entre intervalos de 0 a 1")
+                            pln.append(Plano(punto, normal, color))
+                    else:
+                        raise EntradaInvalida("Objeto no identificado")
                 objetos = esf + pln
 
         except FileNotFoundError:
