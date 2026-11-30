@@ -8,8 +8,7 @@ from camError import CamError
 from lightError import LightError
 from trabajadoresError import TrabajadoresError
 from EntradaError import EntradaError
-from figuras import Esfera
-from figuras import Plano
+from figuras import Esfera, Plano
 
 args = None
 
@@ -53,6 +52,7 @@ class Escena:
                 except ValueError:
                     print(args[t+1])
                     print("No es del tipo númerico")
+                    return None
 
             ancho = 0
             alto = 0
@@ -69,13 +69,21 @@ class Escena:
                 posicion = cam['posicion']
                 mira = cam['mira_a']
                 fov = cam['fov']
-                if fov <= 0 or fov >= 180:
-                    raise CamError("Tipo de dato invalido: fov negativo")
-                posicion2 = Vector(posicion[0], posicion[1], posicion[2])
-                mira_a = Vector(mira[0], mira[1], mira[2])
-                camara = Camara(posicion2, mira_a, fov, ancho, alto)
+                if 'posicion' in cam and 'mira_a' in cam and 'fov' in cam:
+                    if fov <= 0 or fov >= 180:
+                        raise CamError("Tipo de dato invalido: fov negativo")
+                    posicion2 = Vector(posicion[0], posicion[1], posicion[2])
+                    mira_a = Vector(mira[0], mira[1], mira[2])
+                    camara = Camara(posicion2, mira_a, fov, ancho, alto)
+                else:
+                    raise CamError("Cámara inválida")
+            else:
+                posicion = Vector(0, 1, 3)
+                mira = Vector(0, 0, -3)
+                fov = 60
+                camara = Camara(posicion, mira, fov, ancho, alto)
 
-            fondo2 = Vector(0, 0, 0)
+            fondo = Vector(0, 0, 0)
             if 'fondo' in dicc:
                 fondo = dicc['fondo']
 
@@ -97,12 +105,26 @@ class Escena:
                 for i in range(len(obj)):
                     if obj[i]['tipo'] == "esfera":
                         centro = Vector(obj[i]['centro'][0], obj[i]['centro'][1], obj[i]['centro'][2])
-                        esf.append(Esfera(centro, obj[i]['radio'], obj[i]['color']))
+                        radio = obj[i]['radio']
+                        try:
+                            radio = int(radio)
+                        except EntradaError:
+                            print("El radio debe ser un número")
+                            return None
+                        if radio < 0:
+                            raise EntradaError("La esfera debe de tener radio positivo")
+                        color = obj[i]['color']
+                        if color < 0 or color > 1:
+                            raise EntradaError("El color debe estar entre intervalos de 0 a 1")
+                        esf.append(Esfera(centro, radio, color))
                     if obj[i]['tipo'] == "plano":
                         punto = Vector(obj[i]['punto'][0], obj[i]['punto'][1], obj[i]['punto'][2])
                         normal = Vector(obj[i]['normal'][0], obj[i]['normal'][1], obj[i]['normal'][2])
                         normal = normal.normalizar()
-                        pln.append(Plano(punto, normal, obj[i]['color']))
+                        color = obj[i]['color']
+                        if color < 0 or color > 1:
+                            raise EntradaError("El color debe estar entre intervalos de 0 a 1")
+                        pln.append(Plano(punto, normal, color))
                 objetos = esf + pln
 
         except FileNotFoundError:
