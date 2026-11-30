@@ -108,7 +108,7 @@ class Escena:
                             centro = Vector(obj[i]['centro'][0], obj[i]['centro'][1], obj[i]['centro'][2])
                             radio = obj[i]['radio']
                             try:
-                                radio = int(radio)
+                                radio = float(radio)
                             except EntradaError:
                                 print("El radio debe ser un número")
                                 return None
