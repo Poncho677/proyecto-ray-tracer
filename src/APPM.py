@@ -1,10 +1,15 @@
-from MatrizPPM import MatrizPPM 
+
 
 class APPM:
     def __init__(self, ruta):
         self.ruta = ruta
 
     def escribir(self, matriz_ppm):
+        if matriz_ppm is None:
+            print("La matriz a ejecutar es nula")
+            return
+
+
         pixeles = matriz_ppm.a_bytes()
         alto = len(pixeles)
 
