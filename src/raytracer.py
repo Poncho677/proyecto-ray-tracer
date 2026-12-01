@@ -1,16 +1,18 @@
 import sys
 from escena import Escena
-from iluminacion import color_rayo
-from MatrizPPM import MatrizPPM
+from Imagen import Imagen
 from EntradaError import EntradaError
 from APPM import APPM
 
 escena = Escena().leer()
+if escena is None:
+    sys.exit(1)
 
 if len(sys.argv) > 1:
     args = sys.argv
 else:
     raise EntradaError("No se recibió texto alguno")
+
 ruta = None
 encontrado = False
 for k in args:
@@ -24,13 +26,10 @@ if encontrado == False:
 ancho = escena.camara.ancho
 altura = escena.camara.alto
 
-matriz = MatrizPPM(ancho, altura)
+mi_imagen = Imagen(ancho, altura, escena.camara, escena)
 
-for i in range(altura):
-    for j in range(ancho):
-        rayo = escena.camara.generar_rayo(j, i)
-        color = color_rayo(escena, rayo)
-        matriz.set(j, i, color)
+matriz = mi_imagen.render()
+
 
 escritor = APPM(ruta)
 escritor.escribir(matriz)
