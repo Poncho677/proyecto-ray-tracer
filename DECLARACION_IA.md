@@ -5,6 +5,7 @@ Proyecto final: Ray Tracer
 
 **Integrantes:**
 Gustavo Botello Salcido
+Aarón Cruz Escobar
 
 **Fecha:**
 9/Nov/2026
@@ -28,7 +29,8 @@ Gustavo Botello Salcido
 | Herramienta               | Versión o modelo, si lo saben |
 | ------------------------- | ----------------------------- |
 | Claude ia                 | Sonet 5.5                     |
-| Autocompletado de VS Code |
+| Autocompletado de VS Code |                               |
+| Gemini                    | Gemini 4 Hydorgen             |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
@@ -39,8 +41,10 @@ Gustavo Botello Salcido
 
 | Para qué la usamos                                                                        | En qué parte del entregable                                                                                   |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Apoyo en sustitución y resolución de las cuadráticas del plano y esfera cuando me atoraba | Métodos de interseccion de las clases Esfera y Plaano en figuras.py                                           |
+| Apoyo en sustitución y resolución de las cuadráticas del plano y esfera cuando me atoraba | Métodos de interseccion de las clases Esfera y Plaano en   figuras.py                                           |
 | Generación de algunos casos de frontera para probar la intersección en plano y esfera     | test_figuras.py: test_esfera_con_choque, test_esfera_sin_choque, test_plano_con_choque, test_plano_sin_choque |
+| Crear un gradiente de colores                                                             | escena2.json                                                                                                  |
+| Considerar que otros errores pueden surgir al momento de leer el texto | escena.py
 
 > Sean específicos. _"Para la tarea"_ no dice nada.
 > _"Para generar las pruebas de `minimo_de_llaves`"_ sí.
@@ -64,16 +68,39 @@ los que tengo que desarrollar son : |P(t) − C|² = r² y (P(t) − Q) · N = 0
 aiiuuuuuudaaaaaa muestrame el proceso completo de sustitucion y resolucion de la cuadratica, de la esfera y el plano, ya m atore
 ```
 
+```
+hazme un gradiente de color de este:
+97, 28, 161
+que es como morado, a este49, 168, 57
+```
+
+```
+perdon, solo 5 puntos
+```
+
+```
+quedo medio feo.. mejor de ese morado inicial a un rojo
+```
+
+```
+sigue feo.. sabes? mejor a un azul, como un color indigo
+```
+```
+¿Qué otros errores pueden ocurrir?
+```
+
 ---
 
 ## 4. Cómo se incorporó o se descartó lo obtenido
 
 **Éste es el punto que más pesa.**
 
-| Qué produjo la herramienta                      | ¿Aceptado, modificado o descartado? | Por qué                                                                                                                                                                                                                | Dónde quedó (archivo / commit)                                                |
-| ----------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Resolucón paso a paso de ecuaciones cuadráticas | Rechazado                           | A pesar de que me dió las soluciones, lo que hice fue comparar donde me atoré con lo que me dió claude, después yo seguí con la solucón y volví a comparar con lo que me dió claude cuando llegue a la respuesta final | Figuras.py, metodo interseccion de plano y esfera, commits: fbe44d9 y 3b9ebbd |
-| Casos de prueba para casos frontera             | Aceptado                            | Probaban casos que no sabía como llegar a ellos                                                                                                                                                                        | test_figuras.py, commit: 2882bf1                                              |
+| Qué produjo la herramienta                        | ¿Aceptado, modificado o descartado? | Por qué                                                                                                                                                                                                                | Dónde quedó (archivo / commit)                                                |
+| ------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Resolucón paso a paso de ecuaciones cuadráticas   | Rechazado                           | A pesar de que me dió las soluciones, lo que hice fue comparar donde me atoré con lo que me dió claude, después yo seguí con la solucón y volví a comparar con lo que me dió claude cuando llegue a la respuesta final | Figuras.py, metodo interseccion de plano y esfera, commits: fbe44d9 y 3b9ebbd |
+| Casos de prueba para casos frontera               | Aceptado                            | Probaban casos que no sabía como llegar a ellos                                                                                                                                                                        | test_figuras.py, commit: 2882bf1                                              |
+| Unos códigos rgb para hacer un gradiente de color | Modificado                          | Sólo me dio los valores rgb, tuve que adaptarlos al codigo                                                                                                                                                             | escena3.json, commit: 7826a61                                                 |
+| Casos en los que no se verificaba que el color estaba entre los intervalos 0 y 1, y casos en los que no se verificaba que los objetos se pudieran manejar | Aceptado | En cuanto a los colores, el código no tiene la capacidad de manejar colores mayores a 1 o menores a 0, puesto que al multiplicar por 255, da un número más grande de lo que puede aceptar en colores RGB, y los objetos no identificados no pueden ser construidos, serían ignorados | escena.py, commit: 077a79c |
 
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
@@ -98,6 +125,8 @@ Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 
 Las soluciones de cuadráticas que me dió se acercaban a lo que tenía yo, sólo tuve que comparar lo que me dió con lo que llevaba yo y al final yo llegue a mi respuesta, la comparé con la de claude y ambas coincidian. Y los casos de prueba probaban casos forntera y pasaban
 
+El gradiente de colores era correcto
+
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. _"Lo revisamos"_ no es una verificación.
 
@@ -109,6 +138,8 @@ Las soluciones de cuadráticas que me dió se acercaban a lo que tenía yo, sól
 
 No recomendó refactorizar epsilon, y también me generó casos frontera que ya tenía cuando claramente le indiqué cuales me hacían falta
 
+Ninguno
+
 > Concreta. No _"a veces se equivoca"_, sino _"propuso pruebas sólo para
 > m = 4 y nunca para órdenes impares, porque no conocía la definición del
 > laboratorio"_.
@@ -116,6 +147,10 @@ No recomendó refactorizar epsilon, y también me generó casos frontera que ya 
 ### 5.2 ¿Qué harían distinto la próxima vez?
 
 No rendirme tan fácilmente.. no era tan difícil como pensaba, solamente no se me ocurría como seguir
+
+Encontrar por mi cuenta un buen gradiente de color
+
+Tener una mejor comunicación con mis compañeros
 
 ---
 
@@ -127,3 +162,4 @@ No rendirme tan fácilmente.. no era tan difícil como pensaba, solamente no se 
 | Nombre                  | Número de cuenta |
 | ----------------------- | ---------------- |
 | Gustavo Botello Salcido | 323177308        |
+| Aarón Cruz Escobar      | 323306287        |
