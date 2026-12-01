@@ -1,5 +1,5 @@
 {
-    "imagen": {"ancho": 120, "alto": 75},
+    "imagen": {"ancho": 1200, "alto": 750},
     "camara": {"posicion": [0, 2.2, -8], "mira_a": [0, 2.5, 8], "fov": 40},
 
     "fondo": [0.32, 0.38, 0.48],
