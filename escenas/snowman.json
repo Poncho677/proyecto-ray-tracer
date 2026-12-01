@@ -1,5 +1,5 @@
 {
-    "imagen": {"ancho": 1200, "alto": 750},
+    "imagen": {"ancho": 120, "alto": 75},
     "camara": {"posicion": [0, 2.2, -8], "mira_a": [0, 2.5, 8], "fov": 40},
 
     "fondo": [0.32, 0.38, 0.48],
@@ -26,27 +26,27 @@
         "color": [0.88, 0.91, 0.92]},
 
         {"tipo": "esfera",
-        "centro": [0, 0.85, 6.68],
+        "centro": [0, 0.85, 6.7],
         "radio": 0.14,
         "color": [0.12, 0.10, 0.09]},
 
         {"tipo": "esfera",
-        "centro": [0, 1.4, 6.60],
+        "centro": [0, 1.4, 6.6],
         "radio": 0.14,
         "color": [0.12, 0.10, 0.09]},
 
         {"tipo": "esfera",
-        "centro": [0, 1.95, 6.68],
+        "centro": [0, 1.95, 6.7],
         "radio": 0.14,
         "color": [0.12, 0.10, 0.09]},
 
         {"tipo": "esfera",
-        "centro": [-0.32, 3.65, 7.09],
+        "centro": [-0.3, 3.65, 7.1],
         "radio": 0.13,
         "color": [0.04, 0.04, 0.04]},
 
         {"tipo": "esfera",
-        "centro": [0.32, 3.65, 7.09],
+        "centro": [0.3, 3.65, 7.1],
         "radio": 0.13,
         "color": [0.04, 0.04, 0.04]}
     ]
