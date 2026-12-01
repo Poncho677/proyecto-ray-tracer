@@ -38,4 +38,4 @@ class MatrizPPM:
             x = 0.0
         elif x > 1.0:
             x = 1.0
-        return round(x * 255) #es como la función techo 
+        return round(x * 255) #redondear al mas cercano
