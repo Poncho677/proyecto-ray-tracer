@@ -8,6 +8,8 @@ from camError import CamError
 from lightError import LightError
 from trabajadoresError import TrabajadoresError
 from EntradaError import EntradaError
+from imageError import ImageError
+from figureError import FigureError
 from figuras import Esfera, Plano
 
 args = None
@@ -60,6 +62,12 @@ class Escena:
                 img = dicc['imagen']
                 ancho = img['ancho']
                 alto = img['alto']
+                try:
+                    ancho = int(ancho)
+                    alto = int(alto)
+                except ImageError:
+                    print("El alto y el ancho de la imagen deben ser números enteros")
+                    return None
                 if ancho <= 0 or alto <= 0:
                     raise ImageError("Tipo de dato invalido: ancho o altura menor a 0")
 
@@ -116,7 +124,11 @@ class Escena:
                                 raise EntradaError("La esfera debe de tener radio positivo")
                             color = obj[i]['color']
                             for j in color:
-                                c = float(j)
+                                try:
+                                    c = float(j)
+                                except FigureError:
+                                    print("Todos los colores deben de ser números")
+                                    return None
                                 if c < 0.0 or c > 1.0:
                                     raise EntradaError("El color debe estar entre intervalos de 0 a 1")
                             esf.append(Esfera(centro, radio, color))
@@ -126,7 +138,11 @@ class Escena:
                             normal = normal.normalizar()
                             color = obj[i]['color']
                             for j in color:
-                                c = float(j)
+                                try:
+                                    c = float(j)
+                                except FigureError:
+                                    print("Todos los colores deben de ser números")
+                                    return None
                                 if c < 0.0 or c > 1.0:
                                     raise EntradaError("El color debe estar entre intervalos de 0 a 1")
                             pln.append(Plano(punto, normal, color))
