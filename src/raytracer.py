@@ -27,6 +27,7 @@ ancho = escena.camara.ancho
 altura = escena.camara.alto
 
 mi_imagen = Imagen(ancho, altura, escena.camara, escena)
+
 matriz = mi_imagen.render()
 
 
