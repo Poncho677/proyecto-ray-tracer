@@ -1,0 +1,42 @@
+{
+    "imagen": {"ancho": 400, "alto": 250},
+    "camara": {"posicion": [0, 2, 0], "mira_a": [1, 2, 0], "fov": 80},
+
+    "fondo": [0.06, 0.08, 0.15],
+    "luz_ambiental": 0.25,
+    "luces": [
+        {"posicion": [8, 10, 2.5], "intensidad": 2.0}
+    ],
+
+    "objetos": [
+        {"tipo": "plano",
+        "punto": [0, 0, 0],
+        "normal": [0, 1, 0],
+        "color": [0.2, 0.22, 0.3]},
+
+        {"tipo": "esfera",
+        "centro": [14, 0.4, -6.5],
+        "radio": 0.4,
+        "color": [0.10, 0.20, 0.55]},
+
+        {"tipo": "esfera",
+        "centro": [14, 0.75, -3.75],
+        "radio": 0.75,
+        "color": [0.18, 0.18, 0.62]},
+
+        {"tipo": "esfera",
+        "centro": [14, 1.0, 0],
+        "radio": 1,
+        "color": [0.25, 0.15, 0.65]},
+
+        {"tipo": "esfera",
+        "centro": [14, 1.5, 3.75],
+        "radio": 1.5,
+        "color": [0.32, 0.12, 0.65]},
+
+        {"tipo": "esfera",
+        "centro": [14, 1.9, 8.0],
+        "radio": 1.9,
+        "color": [0.38, 0.11, 0.63]}
+    ]
+}
