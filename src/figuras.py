@@ -50,7 +50,7 @@ class Plano:
         return None
 
     def normal_en(self, punto):
-            return self.normal
+        return self.normal
 
 
 class Cubo:
@@ -70,6 +70,10 @@ class Cubo:
         for i in range(3):
             minimo = centro[i] - dist_centro_lado
             maximo = centro[i] + dist_centro_lado
+            if abs(direccion[i]) < e:
+                if origen[i] < minimo or origen[i] > maximo:
+                    return None
+                continue
             t1 = (minimo - origen[i]) / direccion[i]
             t2 = (maximo - origen[i]) / direccion[i]
             if t1 > t2:
@@ -77,33 +81,28 @@ class Cubo:
             t_sale = min(t_sale, t2)
             t_entra = max(t_entra, t1)
 
-        if t_entra > t_sale:
+        if t_entra > t_sale or t_sale <= e:
             return None
-        if t_sale > e:
-            return t_entra
         if t_entra > e:
-            return t_sale
-        return None
+            return t_entra
+        return t_sale
 
     def normal_en(self, punto):
         dP = punto - self.centro
-        h = self.lado/2
-        e = 1e-5
-        u1 = Vector(1, 0, 0)
-        v1 = Vector(0, 1, 0)
-        w1 = Vector(0, 0, 1)
-        u, v, w = dP.punto(u1), dP.punto(v1), dP.punto(w1)
+        h = self.lado / 2
+        tol = 1e-5
+        u, v, w = dP.x, dP.y, dP.z
 
-        if abs(u - h) < e:
-            return Vector(u, 0, 0)
-        if abs(u + h) < e:
-            return Vector(-1*u, 0, 0)
-        if abs(v - h) < e:
-            return Vector(0, v, 0)
-        if abs(v + h) < e:
-            return Vector(0, -1*v, 0)
-        if abs(w - h) < e:
-            return Vector(0, 0, w)
-        if abs(w + h) < e:
-            return Vector(0, 0, -1*w)
-
+        if abs(u - h) < tol:
+            return Vector(1, 0, 0)
+        if abs(u + h) < tol:
+            return Vector(-1, 0, 0)
+        if abs(v - h) < tol:
+            return Vector(0, 1, 0)
+        if abs(v + h) < tol:
+            return Vector(0, -1, 0)
+        if abs(w - h) < tol:
+            return Vector(0, 0, 1)
+        if abs(w + h) < tol:
+            return Vector(0, 0, -1)
+        return Vector(0, 1, 0)
