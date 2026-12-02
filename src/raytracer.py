@@ -3,30 +3,36 @@ from escena import Escena
 from Imagen import Imagen
 from EntradaError import EntradaError
 from APPM import APPM
+from paralelismo import RenderizadorParalelo
 
-escena = Escena().leer()
-if escena is None:
-    sys.exit(1)
+def main():
+    escena = Escena().leer()
+    if escena is None:
+        sys.exit(1)
+        
+    if len(sys.argv) > 1:
+        args = sys.argv
+    else:
+        raise EntradaError("No se recibió texto alguno")
 
-if len(sys.argv) > 1:
-    args = sys.argv
-else:
-    raise EntradaError("No se recibió texto alguno")
+    ruta = None
+    encontrado = False
+    for k in args:
+        if ".ppm" in k:
+            ruta = k
+            encontrado = True
+                
+    if encontrado == False:
+        ruta = "salida.ppm"
 
-ruta = None
-encontrado = False
-for k in args:
-    if ".ppm" in k:
-        ruta = k
-        encontrado = True
+    #mi_imagen = Imagen(escena.camara.ancho, escena.camara.alto, escena.camara, escena)
 
-if encontrado == False:
-    ruta = "salida.ppm"
+    render = RenderizadorParalelo(escena.numTrabajadores)
 
-mi_imagen = Imagen(escena.camara.ancho, escena.camara.alto, escena.camara, escena)
+    matriz = render.renderizar(escena, escena.camara)
 
-matriz = mi_imagen.render()
+    escritor = APPM(ruta)
+    escritor.escribir(matriz)
 
-
-escritor = APPM(ruta)
-escritor.escribir(matriz)
+if __name__ == "__main__":
+    main()
