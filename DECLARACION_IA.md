@@ -4,8 +4,9 @@
 Proyecto final: Ray Tracer
 
 **Integrantes:**
-Gustavo Botello Salcido
-Aarón Cruz Escobar
+- Gustavo Botello Salcido
+- Aarón Cruz Escobar
+- Emmanuel Quirino Roman
 
 **Fecha:**
 9/Nov/2026
@@ -45,6 +46,7 @@ Aarón Cruz Escobar
 | Generación de algunos casos de frontera para probar la intersección en plano y esfera     | test_figuras.py: test_esfera_con_choque, test_esfera_sin_choque, test_plano_con_choque, test_plano_sin_choque |
 | Crear un gradiente de colores                                                             | escena2.json                                                                                                  |
 | Considerar que otros errores pueden surgir al momento de leer el texto | escena.py
+| Apoyo para los posibles usos del paquete multiprocessing y explicación de como funciona el objeto Pool | paralelismo.py: RenderizadorParalelo |
 
 > Sean específicos. _"Para la tarea"_ no dice nada.
 > _"Para generar las pruebas de `minimo_de_llaves`"_ sí.
@@ -89,6 +91,11 @@ sigue feo.. sabes? mejor a un azul, como un color indigo
 ¿Qué otros errores pueden ocurrir?
 ```
 
+```
+Puedes orientarme acerca de los posibles usos del paquete multiprocessing y explicarme como es que funciona o para que sirve Pool?
+```
+
+
 ---
 
 ## 4. Cómo se incorporó o se descartó lo obtenido
@@ -101,6 +108,7 @@ sigue feo.. sabes? mejor a un azul, como un color indigo
 | Casos de prueba para casos frontera               | Aceptado                            | Probaban casos que no sabía como llegar a ellos                                                                                                                                                                        | test_figuras.py, commit: 2882bf1                                              |
 | Unos códigos rgb para hacer un gradiente de color | Modificado                          | Sólo me dio los valores rgb, tuve que adaptarlos al codigo                                                                                                                                                             | escena3.json, commit: 7826a61                                                 |
 | Casos en los que no se verificaba que el color estaba entre los intervalos 0 y 1, y casos en los que no se verificaba que los objetos se pudieran manejar | Aceptado | En cuanto a los colores, el código no tiene la capacidad de manejar colores mayores a 1 o menores a 0, puesto que al multiplicar por 255, da un número más grande de lo que puede aceptar en colores RGB, y los objetos no identificados no pueden ser construidos, serían ignorados | escena.py, commit: 077a79c |
+| Explicación del paquete multiprocessing y ejemplos del uso de la herramienta Pool | Modificado | Solo me dió la explicación y los ejemplos, más no la implementación específica para el proyecto | paralelismo.py, commit ee7266c |
 
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
@@ -127,6 +135,8 @@ Las soluciones de cuadráticas que me dió se acercaban a lo que tenía yo, sól
 
 El gradiente de colores era correcto
 
+Rectifiqué la información buscando en foros de internet y videos de Youtube, y comprobé que lo que me dijo era correcto. Además que las pruebas que se hicieron posteriormente pasaron sin problema alguno.
+
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. _"Lo revisamos"_ no es una verificación.
 
@@ -152,6 +162,8 @@ Encontrar por mi cuenta un buen gradiente de color
 
 Tener una mejor comunicación con mis compañeros
 
+Ser más exhaustivo en la investigación acerca de herramientas de lenguajes de programación.
+
 ---
 
 ## Firma
@@ -163,3 +175,4 @@ Tener una mejor comunicación con mis compañeros
 | ----------------------- | ---------------- |
 | Gustavo Botello Salcido | 323177308        |
 | Aarón Cruz Escobar      | 323306287        |
+| Emmanuel Quirino Roman  | 323030173.       |
