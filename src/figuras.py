@@ -1,4 +1,5 @@
 import math
+from vector import Vector
 
 e = 10**-6
 
@@ -83,3 +84,26 @@ class Cubo:
         if t_entra > e:
             return t_sale
         return None
+
+    def normal_en(self, punto):
+        dP = punto - self.centro
+        h = self.lado/2
+        e = 1e-5
+        u1 = Vector(1, 0, 0)
+        v1 = Vector(0, 1, 0)
+        w1 = Vector(0, 0, 1)
+        u, v, w = dP.punto(u1), dP.punto(v1), dP.punto(w1)
+
+        if abs(u - h) < e:
+            return Vector(u, 0, 0)
+        if abs(u + h) < e:
+            return Vector(-1*u, 0, 0)
+        if abs(v - h) < e:
+            return Vector(0, v, 0)
+        if abs(v + h) < e:
+            return Vector(0, -1*v, 0)
+        if abs(w - h) < e:
+            return Vector(0, 0, w)
+        if abs(w + h) < e:
+            return Vector(0, 0, -1*w)
+

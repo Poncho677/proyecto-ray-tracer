@@ -10,7 +10,7 @@ from trabajadoresError import TrabajadoresError
 from EntradaError import EntradaError
 from imageError import ImageError
 from figureError import FigureError
-from figuras import Esfera, Plano
+from figuras import Esfera, Plano, Cubo
 
 args = None
 
@@ -161,8 +161,9 @@ class Escena:
                 obj = dicc['objetos']
                 esf = []
                 pln = []
+                cb = []
                 for i in range(len(obj)):
-                    if obj[i]['tipo'] == "esfera" or obj[i]['tipo'] == "plano":
+                    if obj[i]['tipo'] == "esfera" or obj[i]['tipo'] == "plano" or obj[i]['tipo'] == "cubo":
                         if obj[i]['tipo'] == "esfera":
                             try:
                                 a = float(obj[i]['centro'][0])
@@ -219,9 +220,41 @@ class Escena:
                                 if c < 0.0 or c > 1.0:
                                     raise EntradaError("El color debe estar entre intervalos de 0 a 1")
                             pln.append(Plano(punto, normal, color))
+                        if obj[i]['tipo'] == "cubo":
+                            try:
+                                a = float(obj[i]['centro'][0])
+                                b = float(obj[i]['centro'][1])
+                                c = float(obj[i]['centro'][2])
+                            except FigureError:
+                                print("El centro del cubo debe contener números")
+                                return None
+                            centro = Vector(a, b, c)
+                            cl = obj[i]['color']
+                            color = []
+                            k = 0
+                            for j in cl:
+                                try:
+                                    color.append(float(j))
+                                except FigureError:
+                                    print("Todos los colores deben de ser números")
+                                    return None
+                                if color[k] < 0.0 or color[k] > 1.0:
+                                    raise EntradaError("El color debe estar entre intervalos de 0 a 1")
+                                else:
+                                    k += 1
+                            try:
+                                lado = float(obj[i]['lado'])
+                            except FigureError:
+                                print("El tamaño del lado es un número")
+                                return None
+                            if lado < 0:
+                                raise FigureError("El tamaño del lado debe ser positivo")
+                            cubo = Cubo(centro, lado, color)
+                            cb.append(cubo)
+                            
                     else:
                         raise EntradaInvalida("Objeto no identificado")
-                objetos = esf + pln
+                objetos = esf + pln + cb
 
         except FileNotFoundError:
             print("Archivo no encontrado, porfavor revisar el nombre del archivo")
