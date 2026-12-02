@@ -14,12 +14,34 @@ from figuras import Esfera, Plano
 
 args = None
 
+'''
+ Clase Luz
+ Clase auxiliar para generar las luces
+'''
+
 class Luz:
+
+    '''
+    Constructor de la clase Luz
+    @parametros: posicion(Vector), intensidad
+    '''
+    
     def __init__(self, posicion, intensidad):
         self.posicion = posicion
         self.intensidad = intensidad
-
+'''
+ Clase Escena
+ clase encargada de leer los datos del archivo json que se recibe
+ y transformarlo en objetos que se puedan utilizar en las demás
+ clases
+'''
 class Escena:
+
+    '''
+     Constructor de la clase Escena
+     @parametros: objetos, luces, fondo, luz_ambiental, camara, numero de Trabajadores
+    '''
+    
     def __init__(self, objetos=None, luces=None, fondo=None, luz_ambiental=None, camara=None, numTrabajadores=None):
         self.objetos = objetos
         self.luces = luces
@@ -28,6 +50,13 @@ class Escena:
         self.camara = camara
         self.numTrabajadores = numTrabajadores
 
+    '''
+     Método leer()
+     Método encargado de leer los archivos json, para crear la escena
+     Salta error si el archivo no cumple con los requisistos o es
+     inválido
+    '''
+    
     @staticmethod
     def leer():
         args = sys.argv
