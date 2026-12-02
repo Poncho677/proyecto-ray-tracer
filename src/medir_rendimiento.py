@@ -45,7 +45,7 @@ if __name__ == "__main__":
         tiempos[trabajadores] = medir_promedio(trabajadores, escena, camara)
 
     base = tiempos[1]
-    print("Trabajadores   Tiempo (s)   Speedup")
+    print("Trabajadores   Tiempo (s)   Aceleramiento")
     for trabajadores in tiempos:
         speedup = base / tiempos[trabajadores]
         print(f"{trabajadores:>12} {tiempos[trabajadores]:>10.2f} {speedup:>7.2f}")
