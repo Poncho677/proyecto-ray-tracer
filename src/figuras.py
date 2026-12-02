@@ -16,15 +16,15 @@ class Esfera:
         delta = b ** 2 - 4 * a * c
 
         if delta < 0:
-             return None
+            return None
 
         raiz_delta = math.sqrt(delta)
         t1 = (-b - raiz_delta) / (2 * a)
         t2 = (-b + raiz_delta) / (2 * a)
         if t1 > e:
-             return t1
+            return t1
         if t2 > e:
-             return t2
+            return t2
         return None
 
     def normal_en(self, punto):
@@ -41,12 +41,45 @@ class Plano:
     def interseccion(self, rayo):
         denom = self.normal.punto(rayo.direccion)
         if abs(denom) < e:
-             return None
+            return None
 
         t = (self.punto - rayo.origen).punto(self.normal) / denom
         if t > e:
-             return t
+            return t
         return None
 
     def normal_en(self, punto):
             return self.normal
+
+
+class Cubo:
+    def __init__(self, centro, lado, color):
+        self.centro = centro
+        self.lado = lado
+        self.color = color
+
+    def interseccion(self, rayo):
+        centro = [self.centro.x, self.centro.y, self.centro.z]
+        origen = [rayo.origen.x, rayo.origen.y, rayo.origen.z]
+        direccion = [rayo.direccion.x, rayo.direccion.y, rayo.direccion.z]
+        dist_centro_lado = self.lado / 2
+        t_sale = float("inf")
+        t_entra = float("-inf")
+
+        for i in range(3):
+            minimo = centro[i] - dist_centro_lado
+            maximo = centro[i] + dist_centro_lado
+            t1 = (minimo - origen[i]) / direccion[i]
+            t2 = (maximo - origen[i]) / direccion[i]
+            if t1 > t2:
+                t1, t2 = t2, t1
+            t_sale = min(t_sale, t2)
+            t_entra = max(t_entra, t1)
+
+        if t_entra > t_sale:
+            return None
+        if t_sale > e:
+            return t_entra
+        if t_entra > e:
+            return t_sale
+        return None
