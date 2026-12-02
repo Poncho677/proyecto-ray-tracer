@@ -8,6 +8,8 @@ from camError import CamError
 from lightError import LightError
 from trabajadoresError import TrabajadoresError
 from EntradaError import EntradaError
+from imageError import ImageError
+from figureError import FigureError
 from figuras import Esfera, Plano
 
 args = None
@@ -60,6 +62,12 @@ class Escena:
                 img = dicc['imagen']
                 ancho = img['ancho']
                 alto = img['alto']
+                try:
+                    ancho = int(ancho)
+                    alto = int(alto)
+                except ImageError:
+                    print("El alto y el ancho de la imagen deben ser números enteros")
+                    return None
                 if ancho <= 0 or alto <= 0:
                     raise ImageError("Tipo de dato invalido: ancho o altura menor a 0")
 
@@ -72,6 +80,16 @@ class Escena:
                 if 'posicion' in cam and 'mira_a' in cam and 'fov' in cam:
                     if fov <= 0 or fov >= 180:
                         raise CamError("Tipo de dato invalido: fov negativo")
+                    try:
+                        posicion[0] = float(posicion[0])
+                        posicion[1] = float(posicion[1])
+                        posicion[2] = float(posicion[2])
+                        mira[0] = float(mira[0])
+                        mira[1] = float(mira[1])
+                        mira[2] = float(mira[2])
+                    except CamError:
+                        print("Los valores tanto de la posición de la cámara como hacia donde mira deben de ser números")
+                        return None
                     posicion2 = Vector(posicion[0], posicion[1], posicion[2])
                     mira_a = Vector(mira[0], mira[1], mira[2])
                     camara = Camara(posicion2, mira_a, fov, ancho, alto)
@@ -95,7 +113,19 @@ class Escena:
             if 'luces' in dicc:
                 luces = dicc['luces']
                 for i in luces:
-                    luces2.append(Luz(Vector(i['posicion'][0], i['posicion'][1], i['posicion'][2]), i['intensidad']))
+                    try:
+                        posicion0 = float(i['posicion'][0])
+                        posicion1 = float(i['posicion'][1])
+                        posicion2 = float(i['posicion'][2])
+                    except LightError:
+                        print("Los calores de la posición de la luz deben de ser positivos")
+                        return None
+                    try:
+                        intensidad = float(i['intensidad'])
+                    except LightError:
+                        print("La intensidad debe ser un número")
+                        return None
+                    luces2.append(Luz(Vector(posicion0, posicion1, posicion2), intensidad))
 
             objetos = []
             if 'objetos' in dicc:
@@ -105,7 +135,14 @@ class Escena:
                 for i in range(len(obj)):
                     if obj[i]['tipo'] == "esfera" or obj[i]['tipo'] == "plano":
                         if obj[i]['tipo'] == "esfera":
-                            centro = Vector(obj[i]['centro'][0], obj[i]['centro'][1], obj[i]['centro'][2])
+                            try:
+                                a = float(obj[i]['centro'][0])
+                                b = float(obj[i]['centro'][1])
+                                c = float(obj[i]['centro'][2])
+                            except FigureError:
+                                print("El centro de la esfera debe tener número como coordenadas")
+                                return None
+                            centro = Vector(a, b, c)
                             radio = obj[i]['radio']
                             try:
                                 radio = float(radio)
@@ -116,17 +153,40 @@ class Escena:
                                 raise EntradaError("La esfera debe de tener radio positivo")
                             color = obj[i]['color']
                             for j in color:
-                                c = float(j)
+                                try:
+                                    c = float(j)
+                                except FigureError:
+                                    print("Todos los colores deben de ser números")
+                                    return None
                                 if c < 0.0 or c > 1.0:
                                     raise EntradaError("El color debe estar entre intervalos de 0 a 1")
                             esf.append(Esfera(centro, radio, color))
                         if obj[i]['tipo'] == "plano":
-                            punto = Vector(obj[i]['punto'][0], obj[i]['punto'][1], obj[i]['punto'][2])
-                            normal = Vector(obj[i]['normal'][0], obj[i]['normal'][1], obj[i]['normal'][2])
+                            try:
+                                a = float(obj[i]['punto'][0])
+                                b = float(obj[i]['punto'][1])
+                                c = float(obj[i]['punto'][2])
+                            except FigureError:
+                                print("El centro de la esfera debe tener número como coordenadas")
+                                return None
+
+                            try:
+                                e = float(obj[i]['normal'][0])
+                                f = float(obj[i]['normal'][1])
+                                g = float(obj[i]['normal'][2])
+                            except FigureError:
+                                print("El centro de la esfera debe tener número como coordenadas")
+                                return None
+                            punto = Vector(a, b, c)
+                            normal = Vector(e, f, g)
                             normal = normal.normalizar()
                             color = obj[i]['color']
                             for j in color:
-                                c = float(j)
+                                try:
+                                    c = float(j)
+                                except FigureError:
+                                    print("Todos los colores deben de ser números")
+                                    return None
                                 if c < 0.0 or c > 1.0:
                                     raise EntradaError("El color debe estar entre intervalos de 0 a 1")
                             pln.append(Plano(punto, normal, color))

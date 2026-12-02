@@ -23,10 +23,7 @@ for k in args:
 if encontrado == False:
     ruta = "salida.ppm"
 
-ancho = escena.camara.ancho
-altura = escena.camara.alto
-
-mi_imagen = Imagen(ancho, altura, escena.camara, escena)
+mi_imagen = Imagen(escena.camara.ancho, escena.camara.alto, escena.camara, escena)
 
 matriz = mi_imagen.render()
 
