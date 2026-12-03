@@ -4,9 +4,12 @@ from Imagen import Imagen
 from EntradaError import EntradaError
 from APPM import APPM
 
-escena = Escena().leer()
+escena = Escena().leer() #Lee la escena
+
+#Si sale mal la lectura se detiene
 if escena is None:
     sys.exit(1)
+
 
 if len(sys.argv) > 1:
     args = sys.argv

@@ -5,6 +5,7 @@ Proyecto final: Ray Tracer
 
 **Integrantes:**
 Gustavo Botello Salcido
+Esquivel Izquierdo Lizeth Suemy
 
 **Fecha:**
 9/Nov/2026
@@ -29,6 +30,7 @@ Gustavo Botello Salcido
 | ------------------------- | ----------------------------- |
 | Claude ia                 | Sonet 5.5                     |
 | Autocompletado de VS Code |
+| Gemini					|
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
