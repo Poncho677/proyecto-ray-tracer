@@ -127,3 +127,18 @@ def test_rayos_esquinas_fov_90():
 def test_rayo_direccion_unitaria(camara_inclinada):
     for columna, fila in [(0, 0), (400, 224), (123, 45), (200, 112)]:
         assert camara_inclinada.generar_rayo(columna, fila).direccion.norma() == pytest.approx(1)
+
+
+def test_camara_mira_su_propia_posicion():
+    with pytest.raises(ValueError, match="propia posición"):
+        Camara(Vector(0, 1, 3), Vector(0, 1, 3), 60, 400, 225)
+
+
+def test_camara_mira_hacia_abajo():
+    with pytest.raises(ValueError, match="arriba o hacia abajo"):
+        Camara(Vector(0, 5, 0), Vector(0, 0, 0), 60, 400, 225)
+
+
+def test_camara_mira_hacia_arriba():
+    with pytest.raises(ValueError, match="arriba o hacia abajo"):
+        Camara(Vector(0, 0, 0), Vector(0, 5, 0), 60, 400, 225)
