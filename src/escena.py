@@ -79,7 +79,7 @@ class Escena:
         except (ValueError, TypeError):
             raise  FigureError(f"{contexto} debe ser un número")
         if r < 0.0 or r > 1.0:
-            raise FigureError(f"(contexto) debe estar entre 0 y 1")
+            raise FigureError(f"{contexto} debe estar entre 0 y 1")
         return r
 
     @staticmethod

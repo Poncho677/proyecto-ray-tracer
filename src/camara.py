@@ -18,8 +18,13 @@ class Camara:
         self.fov = fov
         self.ancho = ancho
         self.alto = alto
+        if mira_a == posicion:
+            raise ValueError("La cámara no puede mirar a su propia posición")
         self.adelante = (mira_a - posicion).normalizar()
-        self.derecha = self.adelante.producto_cruz(ARRIBA_MUNDO).normalizar()
+        cruz = self.adelante.producto_cruz(ARRIBA_MUNDO)
+        if cruz.norma() < 1e-9:
+            raise ValueError("La cámara no puede mirar exactamente hacia arriba o hacia abajo")
+        self.derecha = cruz.normalizar()
         self.arriba = self.derecha.producto_cruz(self.adelante)
         self.mitad_ancho = math.tan(math.radians(fov) / 2)
         self.mitad_alto = self.mitad_ancho * alto / ancho

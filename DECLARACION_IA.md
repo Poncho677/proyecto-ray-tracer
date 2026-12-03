@@ -6,8 +6,11 @@ Proyecto final: Ray Tracer
 **Integrantes:**
 - Gustavo Botello Salcido
 - Aarón Cruz Escobar
-- Emmanuel Quirino Roman
+- Omar Díaz Aguilar
+- Lizeth Suemy Esquivel Izquierdo
 - Aranza López Juárez
+- Alfonso Góngora Barroso
+- Emmanuel Quirino Roman
 
 **Fecha:**
 9/Nov/2026
@@ -49,6 +52,7 @@ Proyecto final: Ray Tracer
 | Considerar que otros errores pueden surgir al momento de leer el texto | escena.py
 | Apoyo para los posibles usos del paquete multiprocessing y explicación de como funciona el objeto Pool | paralelismo.py: RenderizadorParalelo |
 | Revisar que no hubiera errores de lectura, apoyo para corregir las normales del cubo | escena.py, raytracer.py figuras.py |
+| Orientarme en la parte de vectores y rayos de cámara cuando no sabía cómo seguir, y explicarme el método que genera el rayo de cada píxel | vector.py, camara.py |
 
 > Sean específicos. _"Para la tarea"_ no dice nada.
 > _"Para generar las pruebas de `minimo_de_llaves`"_ sí.
@@ -97,6 +101,15 @@ sigue feo.. sabes? mejor a un azul, como un color indigo
 Puedes orientarme acerca de los posibles usos del paquete multiprocessing y explicarme como es que funciona o para que sirve Pool?
 ```
 
+```
+Hola, estoy haciendo vector.py y camara.py (con sus respectivas pruebas), ¿podrías revisar lo que llevo hasta ahora?
+```
+```
+¿Podrías explicarme por completo el método generar_rayo y sus parámetros?
+```
+```
+No entiendo, acabo de agregar el primer test pero ¿podrías volve a explicarme cómo debería ser el método generar rayo? ¿Por qué asignaste el nombre de i, j, u, v?
+```
 
 ---
 
@@ -112,6 +125,7 @@ Puedes orientarme acerca de los posibles usos del paquete multiprocessing y expl
 | Casos en los que no se verificaba que el color estaba entre los intervalos 0 y 1, y casos en los que no se verificaba que los objetos se pudieran manejar | Aceptado | En cuanto a los colores, el código no tiene la capacidad de manejar colores mayores a 1 o menores a 0, puesto que al multiplicar por 255, da un número más grande de lo que puede aceptar en colores RGB, y los objetos no identificados no pueden ser construidos, serían ignorados | escena.py, commit: 077a79c |
 | Explicación del paquete multiprocessing y ejemplos del uso de la herramienta Pool | Modificado | Solo me dió la explicación y los ejemplos, más no la implementación específica para el proyecto | paralelismo.py, commit ee7266c |
 | Correcciones al manejo de excepciones en la lectura del JSON, ajuste matemático en la normal e intersección del cubo y casos de prueba nuevos | Modificado | Me hizo ver algunos posibles errores, así lo adapté en `escena.py` y `raytracer.py` para que el programa mostrara mensajes limpios en terminal sin romper los tests de `test_escena.py`; además se ajustó `normal_en` del cubo de acuerdo a las definiciones y ejemplos que me dio, así cambie la implementación para que devolviera vectores unitarios | escena.py, raytracer.py, figuras.py, test_escena.py y test_figuras.py |
+| Explicación del método generar_rayo de la cámara (pantalla virtual a distancia 1, desplazamiento horizontal y vertical, normalizar la dirección) | Modificado | La fórmula venía con los nombres i, j, u, v; los cambié a columna, fila, desplazamiento_horizontal y desplazamiento_vertical para que se lea en español, y la fui escribiendo en TDD | src/camara.py, commits 301e735, db89ab9, e8c428a, 750a8a5 |
 
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
@@ -123,8 +137,8 @@ Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 
 |                                                                      |                                                                                            |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| ¿Qué encontró la herramienta que ustedes **no** habían notado?       | Un pequeño error cuando escribí los metodos de intersección (puse \* en lugar de .punto()) |
-| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | No me recomendó refactorizar epsilon en interseccion                                       |
+| ¿Qué encontró la herramienta que ustedes **no** habían notado?       | Un pequeño error cuando escribí los metodos de intersección (puse \* en lugar de .punto()). <br>Un método que para cada píxel, genera el rayo desde la cámara, y cómo plantearlo a distancia 1.|
+| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | No me recomendó refactorizar epsilon en interseccion. <br>Que las dos fórmulas de generar rayo casi repiten la misma conversión de pixel (sólo cambia el signo), así que convendría una función auxiliar.|
 
 > La segunda es la que más nos interesa. Una herramienta suele no señalar la
 > duplicación de código, porque el programa funciona igual. Ustedes ya saben
@@ -141,6 +155,8 @@ El gradiente de colores era correcto
 Rectifiqué la información buscando en foros de internet y videos de Youtube, y comprobé que lo que me dijo era correcto. Además que las pruebas que se hicieron posteriormente pasaron sin problema alguno.
 
 Con ayuda de su consejo pude renderizar la escena del cubo, llegando al resultado de que las caras y sobra estan mejor iluminadas.
+
+Ejecuté pytest después de cada paso y todas pasan; al terminar generar_rayo eran 64 pruebas. Además comparé las direcciones de las esquinas de una imagen 2×2 con fov 90 contra la fórmula.
 
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. _"Lo revisamos"_ no es una verificación.
@@ -169,6 +185,8 @@ Tener una mejor comunicación con mis compañeros
 
 Ser más exhaustivo en la investigación acerca de herramientas de lenguajes de programación.
 
+Antes de escribir generar_rayo, calcularía a mano la dirección de un píxel con un ejemplo sencillo, para entender la fórmula antes de pasarla al código y no después.
+
 ---
 
 ## Firma
@@ -176,9 +194,12 @@ Ser más exhaustivo en la investigación acerca de herramientas de lenguajes de 
 > Declaramos que entendemos y podemos explicar todo lo que entregamos,
 > independientemente de las herramientas que hayamos utilizado.
 
-| Nombre                  | Número de cuenta |
-| ----------------------- | ---------------- |
-| Gustavo Botello Salcido | 323177308        |
-| Aarón Cruz Escobar      | 323306287        |
-| Emmanuel Quirino Roman  | 323030173        |
-| Aranza López Juárez     | 318363550        |
+| Nombre                          | Número de cuenta |
+| -----------------------         | ---------------- |
+| Gustavo Botello Salcido         | 323177308        |
+| Aarón Cruz Escobar              | 323306287        |
+| Omar Díaz Aguilar               |                  |
+| Lizeth Suemy Esquivel Izquierdo |                  |
+| Aranza López Juárez             | 318363550        |
+| Alfonso Góngora Barroso         | 323273888        |
+| Emmanuel Quirino Roman          | 323030173        |
