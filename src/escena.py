@@ -68,6 +68,21 @@ class Escena:
         return resultado
 
     @staticmethod
+    def _leer_reflexion(item, contexto="El coeficiente de reflexión"):
+        if 'reflexion' not in item:
+            return 0.0
+        val = item['reflexion']
+        if isinstance(val, bool):
+            raise FigureError(f"{contexto} debe ser un número")
+        try:
+            r = float(val)
+        except (ValueError, TypeError):
+            raise  FigureError(f"{contexto} debe ser un número")
+        if r < 0.0 or r > 1.0:
+            raise FigureError(f"(contexto) debe estar entre 0 y 1")
+        return r
+
+    @staticmethod
     def _leer_vector(lista, mensaje_error, clase_error=EntradaError):
         if not isinstance(lista, list) or len(lista) != 3:
             raise clase_error(mensaje_error)
@@ -234,7 +249,8 @@ class Escena:
                         if radio <= 0:
                             raise EntradaError("La esfera debe de tener radio positivo")
                         color = Escena._validar_color(item['color'], "El color de la esfera")
-                        esf.append(Esfera(centro, radio, color))
+                        reflexion = Escena._leer_reflexion(item)
+                        esf.append(Esfera(centro, radio, color, reflexion))
                     elif item['tipo'] == "plano":
                         if 'punto' not in item or 'normal' not in item or 'color' not in item:
                             raise FigureError("El plano requiere 'punto', 'normal' y 'color'")
@@ -253,7 +269,8 @@ class Escena:
                         except ValueError:
                             raise FigureError("La normal del plano no puede ser el vector cero")
                         color = Escena._validar_color(item['color'], "El color del plano")
-                        pln.append(Plano(punto, normal, color))
+                        reflexion = Escena._leer_reflexion(item)
+                        pln.append(Plano(punto, normal, color, reflexion))
                     elif item['tipo'] == "cubo":
                         if 'centro' not in item or 'lado' not in item or 'color' not in item:
                             raise FigureError("El cubo requiere 'centro', 'lado' y 'color'")
@@ -271,7 +288,8 @@ class Escena:
                         if lado <= 0:
                             raise FigureError("El tamaño del lado debe ser positivo")
                         color = Escena._validar_color(item['color'], "El color del cubo")
-                        cb.append(Cubo(centro, lado, color))
+                        reflexion = Escena._leer_reflexion(item)
+                        cb.append(Cubo(centro, lado, color, reflexion))
                     else:
                         raise FigureError("Objeto no identificado")
                 objetos = esf + pln + cb

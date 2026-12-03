@@ -4,10 +4,11 @@ from vector import Vector
 e = 10**-6
 
 class Esfera:
-    def __init__(self, centro, radio, color):
+    def __init__(self, centro, radio, color, reflexion = 0.0):
         self.centro = centro
         self.radio = radio
         self.color = color
+        self.reflexion = reflexion
 
     def interseccion(self, rayo):
         oc = rayo.origen - self.centro
@@ -34,10 +35,11 @@ class Esfera:
 
 class Plano:
     
-    def __init__(self, punto, normal, color):
+    def __init__(self, punto, normal, color, reflexion = 0.0):
         self.punto = punto
         self.normal = normal
         self.color = color
+        self.reflexion = reflexion
 
     def interseccion(self, rayo):
         denom = self.normal.punto(rayo.direccion)
@@ -54,10 +56,11 @@ class Plano:
 
 
 class Cubo:
-    def __init__(self, centro, lado, color):
+    def __init__(self, centro, lado, color, reflexion = 0.0):
         self.centro = centro
         self.lado = lado
         self.color = color
+        self.reflexion = reflexion
 
     def interseccion(self, rayo):
         centro = [self.centro.x, self.centro.y, self.centro.z]
