@@ -10,22 +10,10 @@ from imageError import ImageError
 from lightError import LightError
 from trabajadoresError import TrabajadoresError
 
-
-escena = Escena().leer() #Lee la escena
-
-#Si sale mal la lectura se detiene
-if escena is None:
-    sys.exit(1)
-
-
-if len(sys.argv) > 1:
-    args = sys.argv
-else:
-    raise EntradaError("No se recibió texto alguno")
     
 def main():
     if len(sys.argv) <= 1:
-        print("Error: No se recicbió archivo de escena. Uso: python raytracer.py <escena.json> <salida.ppm> [--trabajadores N]")
+        print("Error: No se recibió archivo de escena. Uso: python raytracer.py <escena.json> <salida.ppm> [--trabajadores N]")
         sys.exit(1)
 
     try:
