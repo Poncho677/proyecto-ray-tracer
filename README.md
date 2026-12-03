@@ -1,3 +1,22 @@
+# Proyecto Final: Ray Tracer
+
+Motor de trazado de rayos, desarrollado en **Python 3**.
+
+**Modelado y Porgramación (2027-1)**
+
+Facultad de Ciencias, UNAM
+
+## Integrantes
+
+- Gustavo Botello Salcido
+- Aarón Cruz Escobar
+- Emmanuel Quirino Roman
+- Aranza López Juárez
+
+## Requisitos y Ejecución
+
+El programa no requiere bibliotecas externas para ejecutarlo, únicamente Python 3.
+
 ## Reporte de rendimiento
 
 Esta sección del README explica cómo el render se reparte entre varios procesos.

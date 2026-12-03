@@ -7,6 +7,7 @@ Proyecto final: Ray Tracer
 - Gustavo Botello Salcido
 - Aarón Cruz Escobar
 - Emmanuel Quirino Roman
+- Aranza López Juárez
 
 **Fecha:**
 9/Nov/2026
@@ -31,7 +32,7 @@ Proyecto final: Ray Tracer
 | ------------------------- | ----------------------------- |
 | Claude ia                 | Sonet 5.5                     |
 | Autocompletado de VS Code |                               |
-| Gemini                    | Gemini 4 Hydorgen             |
+| Gemini                    | Gemini 4 Hydrogen             |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
@@ -47,6 +48,7 @@ Proyecto final: Ray Tracer
 | Crear un gradiente de colores                                                             | escena2.json                                                                                                  |
 | Considerar que otros errores pueden surgir al momento de leer el texto | escena.py
 | Apoyo para los posibles usos del paquete multiprocessing y explicación de como funciona el objeto Pool | paralelismo.py: RenderizadorParalelo |
+| Revisar que no hubiera errores de lectura, apoyo para corregir las normales del cubo | escena.py, raytracer.py figuras.py |
 
 > Sean específicos. _"Para la tarea"_ no dice nada.
 > _"Para generar las pruebas de `minimo_de_llaves`"_ sí.
@@ -109,6 +111,7 @@ Puedes orientarme acerca de los posibles usos del paquete multiprocessing y expl
 | Unos códigos rgb para hacer un gradiente de color | Modificado                          | Sólo me dio los valores rgb, tuve que adaptarlos al codigo                                                                                                                                                             | escena3.json, commit: 7826a61                                                 |
 | Casos en los que no se verificaba que el color estaba entre los intervalos 0 y 1, y casos en los que no se verificaba que los objetos se pudieran manejar | Aceptado | En cuanto a los colores, el código no tiene la capacidad de manejar colores mayores a 1 o menores a 0, puesto que al multiplicar por 255, da un número más grande de lo que puede aceptar en colores RGB, y los objetos no identificados no pueden ser construidos, serían ignorados | escena.py, commit: 077a79c |
 | Explicación del paquete multiprocessing y ejemplos del uso de la herramienta Pool | Modificado | Solo me dió la explicación y los ejemplos, más no la implementación específica para el proyecto | paralelismo.py, commit ee7266c |
+| Correcciones al manejo de excepciones en la lectura del JSON, ajuste matemático en la normal e intersección del cubo y casos de prueba nuevos | Modificado | Me hizo ver algunos posibles errores, así lo adapté en `escena.py` y `raytracer.py` para que el programa mostrara mensajes limpios en terminal sin romper los tests de `test_escena.py`; además se ajustó `normal_en` del cubo de acuerdo a las definiciones y ejemplos que me dio, así cambie la implementación para que devolviera vectores unitarios | escena.py, raytracer.py, figuras.py, test_escena.py y test_figuras.py |
 
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
@@ -136,6 +139,8 @@ Las soluciones de cuadráticas que me dió se acercaban a lo que tenía yo, sól
 El gradiente de colores era correcto
 
 Rectifiqué la información buscando en foros de internet y videos de Youtube, y comprobé que lo que me dijo era correcto. Además que las pruebas que se hicieron posteriormente pasaron sin problema alguno.
+
+Con ayuda de su consejo pude renderizar la escena del cubo, llegando al resultado de que las caras y sobra estan mejor iluminadas.
 
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. _"Lo revisamos"_ no es una verificación.
@@ -175,4 +180,5 @@ Ser más exhaustivo en la investigación acerca de herramientas de lenguajes de 
 | ----------------------- | ---------------- |
 | Gustavo Botello Salcido | 323177308        |
 | Aarón Cruz Escobar      | 323306287        |
-| Emmanuel Quirino Roman  | 323030173.       |
+| Emmanuel Quirino Roman  | 323030173        |
+| Aranza López Juárez     | 318363550        |

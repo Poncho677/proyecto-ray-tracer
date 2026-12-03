@@ -4,10 +4,11 @@ from vector import Vector
 e = 10**-6
 
 class Esfera:
-    def __init__(self, centro, radio, color):
+    def __init__(self, centro, radio, color, reflexion = 0.0):
         self.centro = centro
         self.radio = radio
         self.color = color
+        self.reflexion = reflexion
 
     def interseccion(self, rayo):
         oc = rayo.origen - self.centro
@@ -34,10 +35,11 @@ class Esfera:
 
 class Plano:
     
-    def __init__(self, punto, normal, color):
+    def __init__(self, punto, normal, color, reflexion = 0.0):
         self.punto = punto
         self.normal = normal
         self.color = color
+        self.reflexion = reflexion
 
     def interseccion(self, rayo):
         denom = self.normal.punto(rayo.direccion)
@@ -50,14 +52,15 @@ class Plano:
         return None
 
     def normal_en(self, punto):
-            return self.normal
+        return self.normal
 
 
 class Cubo:
-    def __init__(self, centro, lado, color):
+    def __init__(self, centro, lado, color, reflexion = 0.0):
         self.centro = centro
         self.lado = lado
         self.color = color
+        self.reflexion = reflexion
 
     def interseccion(self, rayo):
         centro = [self.centro.x, self.centro.y, self.centro.z]
@@ -70,6 +73,10 @@ class Cubo:
         for i in range(3):
             minimo = centro[i] - dist_centro_lado
             maximo = centro[i] + dist_centro_lado
+            if abs(direccion[i]) < e:
+                if origen[i] < minimo or origen[i] > maximo:
+                    return None
+                continue
             t1 = (minimo - origen[i]) / direccion[i]
             t2 = (maximo - origen[i]) / direccion[i]
             if t1 > t2:
@@ -77,33 +84,28 @@ class Cubo:
             t_sale = min(t_sale, t2)
             t_entra = max(t_entra, t1)
 
-        if t_entra > t_sale:
+        if t_entra > t_sale or t_sale <= e:
             return None
-        if t_sale > e:
-            return t_entra
         if t_entra > e:
-            return t_sale
-        return None
+            return t_entra
+        return t_sale
 
     def normal_en(self, punto):
         dP = punto - self.centro
-        h = self.lado/2
-        e = 1e-5
-        u1 = Vector(1, 0, 0)
-        v1 = Vector(0, 1, 0)
-        w1 = Vector(0, 0, 1)
-        u, v, w = dP.punto(u1), dP.punto(v1), dP.punto(w1)
+        h = self.lado / 2
+        tol = 1e-5
+        u, v, w = dP.x, dP.y, dP.z
 
-        if abs(u - h) < e:
-            return Vector(u, 0, 0)
-        if abs(u + h) < e:
-            return Vector(-1*u, 0, 0)
-        if abs(v - h) < e:
-            return Vector(0, v, 0)
-        if abs(v + h) < e:
-            return Vector(0, -1*v, 0)
-        if abs(w - h) < e:
-            return Vector(0, 0, w)
-        if abs(w + h) < e:
-            return Vector(0, 0, -1*w)
-
+        if abs(u - h) < tol:
+            return Vector(1, 0, 0)
+        if abs(u + h) < tol:
+            return Vector(-1, 0, 0)
+        if abs(v - h) < tol:
+            return Vector(0, 1, 0)
+        if abs(v + h) < tol:
+            return Vector(0, -1, 0)
+        if abs(w - h) < tol:
+            return Vector(0, 0, 1)
+        if abs(w + h) < tol:
+            return Vector(0, 0, -1)
+        return Vector(0, 1, 0)

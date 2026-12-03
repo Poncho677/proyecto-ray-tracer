@@ -41,10 +41,16 @@ def esta_sombra(escena, punto, normal, luz):
     return choque_ilum(escena, Rayo(origen, direccion), t_max=distancia) is not None
 
 """
+Calcula la dirección del rayor reflejado, considerando: R = D - 2 * (D . N) *N
+"""
+def reflejar(direccion, normal):
+    return (direccion - normal * (2.0 * direccion.punto(normal))).normalizar()
+
+"""
 Calcula el color (r, g, b) que se ve a través del rayo
 Usando el modelo de Lambert/luz difusa se implementa a cada componente limitandolo a [0, 1]
 """
-def color_rayo(escena, rayo):
+def color_rayo(escena, rayo, profundidad = 3):
     choque = choque_ilum(escena, rayo)
     if choque is None:
         return tuple(escena.fondo)
@@ -63,4 +69,17 @@ def color_rayo(escena, rayo):
         #max evita que la luz reste la luz si esta se encuentra por detras
         brillo += luz.intensidad * max(0.0, normal.punto(L))
 
-    return tuple(limitar(c * brillo) for c in obj.color)
+    color_local = tuple(limitar(c * brillo) for c in obj.color)
+
+    reflexion = getattr(obj, "reflexion", 0.0)
+    if reflexion <= 0.0 or profundidad <= 0:
+        return color_local
+
+    direccion_reflejada = reflejar(rayo.direccion, normal)
+    rayo_reflejado = Rayo(punto + normal * e, direccion_reflejada)
+    color_reflejado = color_rayo(escena, rayo_reflejado, profundidad - 1)
+
+    return tuple(
+        limitar((1.0 - reflexion) * c_loc + reflexion * c_ref)
+        for c_loc, c_ref in zip(color_local, color_reflejado)
+    )
