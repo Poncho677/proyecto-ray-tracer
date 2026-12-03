@@ -56,6 +56,9 @@ Proyecto final: Ray Tracer
 | Revisar que no hubiera errores de lectura, apoyo para corregir las normales del cubo | escena.py, raytracer.py figuras.py |
 | Orientarme en la parte de vectores y rayos de cámara cuando no sabía cómo seguir, y explicarme el método que genera el rayo de cada píxel | vector.py, camara.py |
 |Entender como se comporta flotantes con ciertos valores |iluminacion.py|
+|Entender la diferencia entre p3 y p6, | APPM.py|
+|Recomendación y entendimiento de como manejar la matriz y sus colores| MatirzPPM.py |
+
 
 > Sean específicos. _"Para la tarea"_ no dice nada.
 > _"Para generar las pruebas de `minimo_de_llaves`"_ sí.
@@ -116,6 +119,18 @@ No entiendo, acabo de agregar el primer test pero ¿podrías volve a explicarme 
 ```
 porque se usa 1e-4 y no 10**-6 como esta en figuras para e?  
 ```
+
+```
+8. Imagen. La imagen se escribe en formato PPM (P3 o P6).
+a que se refiere p3 o p6?
+```
+
+```
+no entiendo osea p3 es darle valores a los colores rgb, por ejemplo 5 de rojo 3 de azul y 2 de verde por ejemplo, y p6 es..?
+```
+```
+antes de continuar explicame por que no se hcae la matriz e manera covencional que es con dos for (por ejemplo en java se hace así) y relleno digamos que ya tiene un valor determinado? el 0 , 0, 0 en rgb?
+```
 ---
 
 ## 4. Cómo se incorporó o se descartó lo obtenido
@@ -132,6 +147,16 @@ porque se usa 1e-4 y no 10**-6 como esta en figuras para e?
 | Correcciones al manejo de excepciones en la lectura del JSON, ajuste matemático en la normal e intersección del cubo y casos de prueba nuevos | Modificado | Me hizo ver algunos posibles errores, así lo adapté en `escena.py` y `raytracer.py` para que el programa mostrara mensajes limpios en terminal sin romper los tests de `test_escena.py`; además se ajustó `normal_en` del cubo de acuerdo a las definiciones y ejemplos que me dio, así cambie la implementación para que devolviera vectores unitarios | escena.py, raytracer.py, figuras.py, test_escena.py y test_figuras.py |
 | Explicación del método generar_rayo de la cámara (pantalla virtual a distancia 1, desplazamiento horizontal y vertical, normalizar la dirección) | Modificado | La fórmula venía con los nombres i, j, u, v; los cambié a columna, fila, desplazamiento_horizontal y desplazamiento_vertical para que se lea en español, y la fui escribiendo en TDD | src/camara.py, commits 301e735, db89ab9, e8c428a, 750a8a5 |
 |Explicacion del porque se usaba ese valor como epsilon y no como el de figuras|Aceptado|Me dio una explicacion que encajaba en el problema que tenia en su momento y justamente el porque de este|iluminacion.py commit dfa9a74|
+| ¡Excelente pregunta! En el formato de imagen PPM (Portable Pixel Map), las etiquetas P3 y P6 indican la "versión" o el modo en que se van a escribir los datos de los píxeles dentro del archivo.| Aceptado | Por que nada mas era una explicación | Solo era para entendimiento |
+| Una MatrizPPM es la imagen ya calculada, en memoria, antes de escribirla al archivo. No sabe de rayos, ni de luces, ni de cámaras. Solo sabe de colores por píxel. Su único trabajo es... | modificado | es que no entendía cosas que usaba de python y su explicación así que lo hice algo java, pero pues para sacarla tipo la tipografí, y solo era guia de puntos lo que me mando de codigo | MatrizPPM.py |
+
+Guardar una cuadrícula de colores RGB con valores en [0.0, 1.0] (tal como salen del raytracer).
+
+Permitir escribir y leer un color en una posición (i, j).
+
+Convertir toda esa cuadrícula a bytes enteros [0, 255], aplicando el clamp (recortar a 0 y 1 antes de multiplicar por 255). Esto es lo que tu equipo llama "cuidar la suma a máximo 1 del brillo".
+
+
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
 > no muestra criterio.
@@ -208,7 +233,7 @@ Investigar mas sobre como funcionan los tipos de datos y que problemas pueden ll
 | Gustavo Botello Salcido         | 323177308        |
 | Aarón Cruz Escobar              | 323306287        |
 | Omar Díaz Aguilar               | 322012628        |
-| Lizeth Suemy Esquivel Izquierdo |                  |
+| Lizeth Suemy Esquivel Izquierdo | 323333742        |
 | Aranza López Juárez             | 318363550        |
 | Alfonso Góngora Barroso         | 323273888        |
 | Emmanuel Quirino Roman          | 323030173        |
