@@ -12,6 +12,7 @@ Proyecto final: Ray Tracer
 - Alfonso Góngora Barroso
 - Emmanuel Quirino Roman
 
+
 **Fecha:**
 9/Nov/2026
 
@@ -34,8 +35,9 @@ Proyecto final: Ray Tracer
 | Herramienta               | Versión o modelo, si lo saben |
 | ------------------------- | ----------------------------- |
 | Claude ia                 | Sonet 5.5                     |
-| Autocompletado de VS Code |                               |
+| Autocompletado de VS Code |
 | Gemini                    | Gemini 4 Hydrogen             |
+
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
