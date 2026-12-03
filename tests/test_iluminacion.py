@@ -118,3 +118,32 @@ def test_esfera_frente_la_luz():
     esc = escena([esfera], [luz(0, 0, 5, 0.5)])
     rayo = Rayo(Vector(0, 0, 0), Vector(0, 0, -1))
     assert color_rayo(esc, rayo) == pytest.approx((0.54, 0.18, 0.12))
+
+def test_reflexion_espejo():
+    piso_espejo = Plano(Vector(0, -1, 0), Vector(0, 1, 0), [0.0, 0.0, 0.0], reflexion = 1.0)
+    esfera_roja = Esfera(Vector(0, 1, -6), 1.0, [1.0, 0.0, 0.0], reflexion = 0.0)
+    escena = Escena(
+        objetos = [piso_espejo, esfera_roja],
+        luces = [Luz(Vector(0, 0, -4), 1.0)],
+        fondo = (0.0, 0.0, 1.0),
+        luz_ambiental = 0.2,
+    )
+    #Rayo desde el origen hacia la parte baja delante al piso (0, -1, -3), este rebota directo en la esfera
+    rayo = Rayo(Vector(0, 1, 0), Vector(0, -2, -3).normalizar())
+    color = color_rayo(escena, rayo)
+    assert color[0] > 0.8 
+    assert color[2] == pytest.approx(0.0)
+
+def test_reflexion_limite_rebotes():
+    #Tenemos dos espejos paralelos que estan "mirandose", buscamos que no se haga un ciclo infinito de rebotes, limitamos a 3
+    espejo_izq = Plano(Vector(-1, 0, 0), Vector(1, 0, 0), [0.2, 0.2, 0.2], reflexion = 1.0)
+    espejo_der = Plano(Vector(1, 0, 0), Vector(-1, 0, 0), [0.2, 0.2, 0.2], reflexion = 1.0)
+    escena = Escena(
+        objetos = [espejo_izq, espejo_der],
+        luces = [],
+        fondo = (0.0, 0.0, 0.0),
+        luz_ambiental = 0.5,
+    )
+    rayo = Rayo(Vector(0, 0, 0), Vector(1, 0, 0))
+    color = color_rayo(escena, rayo, profundidad = 3)
+    assert color == pytest.approx((0.1, 0.1, 0.1))
