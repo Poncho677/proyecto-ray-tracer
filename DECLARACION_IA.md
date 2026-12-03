@@ -53,6 +53,7 @@ Proyecto final: Ray Tracer
 | Apoyo para los posibles usos del paquete multiprocessing y explicación de como funciona el objeto Pool | paralelismo.py: RenderizadorParalelo |
 | Revisar que no hubiera errores de lectura, apoyo para corregir las normales del cubo | escena.py, raytracer.py figuras.py |
 | Orientarme en la parte de vectores y rayos de cámara cuando no sabía cómo seguir, y explicarme el método que genera el rayo de cada píxel | vector.py, camara.py |
+|Entender como se comporta flotantes con ciertos valores |iluminacion.py|
 
 > Sean específicos. _"Para la tarea"_ no dice nada.
 > _"Para generar las pruebas de `minimo_de_llaves`"_ sí.
@@ -110,7 +111,9 @@ Hola, estoy haciendo vector.py y camara.py (con sus respectivas pruebas), ¿podr
 ```
 No entiendo, acabo de agregar el primer test pero ¿podrías volve a explicarme cómo debería ser el método generar rayo? ¿Por qué asignaste el nombre de i, j, u, v?
 ```
-
+```
+porque se usa 1e-4 y no 10**-6 como esta en figuras para e?  
+```
 ---
 
 ## 4. Cómo se incorporó o se descartó lo obtenido
@@ -126,7 +129,7 @@ No entiendo, acabo de agregar el primer test pero ¿podrías volve a explicarme 
 | Explicación del paquete multiprocessing y ejemplos del uso de la herramienta Pool | Modificado | Solo me dió la explicación y los ejemplos, más no la implementación específica para el proyecto | paralelismo.py, commit ee7266c |
 | Correcciones al manejo de excepciones en la lectura del JSON, ajuste matemático en la normal e intersección del cubo y casos de prueba nuevos | Modificado | Me hizo ver algunos posibles errores, así lo adapté en `escena.py` y `raytracer.py` para que el programa mostrara mensajes limpios en terminal sin romper los tests de `test_escena.py`; además se ajustó `normal_en` del cubo de acuerdo a las definiciones y ejemplos que me dio, así cambie la implementación para que devolviera vectores unitarios | escena.py, raytracer.py, figuras.py, test_escena.py y test_figuras.py |
 | Explicación del método generar_rayo de la cámara (pantalla virtual a distancia 1, desplazamiento horizontal y vertical, normalizar la dirección) | Modificado | La fórmula venía con los nombres i, j, u, v; los cambié a columna, fila, desplazamiento_horizontal y desplazamiento_vertical para que se lea en español, y la fui escribiendo en TDD | src/camara.py, commits 301e735, db89ab9, e8c428a, 750a8a5 |
-
+|Explicacion del porque se usaba ese valor como epsilon y no como el de figuras|Aceptado|Me dio una explicacion que encajaba en el problema que tenia en su momento y justamente el porque de este|iluminacion.py commit dfa9a74|
 > **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
 > Una declaración donde todo se aceptó sin cambios es una declaración que
 > no muestra criterio.
@@ -137,8 +140,8 @@ Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
 
 |                                                                      |                                                                                            |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| ¿Qué encontró la herramienta que ustedes **no** habían notado?       | Un pequeño error cuando escribí los metodos de intersección (puse \* en lugar de .punto()). <br>Un método que para cada píxel, genera el rayo desde la cámara, y cómo plantearlo a distancia 1.|
-| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | No me recomendó refactorizar epsilon en interseccion. <br>Que las dos fórmulas de generar rayo casi repiten la misma conversión de pixel (sólo cambia el signo), así que convendría una función auxiliar.|
+| ¿Qué encontró la herramienta que ustedes **no** habían notado?       | Un pequeño error cuando escribí los metodos de intersección (puse \* en lugar de .punto()). <br>Un método que para cada píxel, genera el rayo desde la cámara, y cómo plantearlo a distancia 1. <br>El porque se usa 1e-1 como el epsilon que arregla el problema con los flotantes al implementar iluminacion.|
+| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | No me recomendó refactorizar epsilon en interseccion. <br>Que las dos fórmulas de generar rayo casi repiten la misma conversión de pixel (sólo cambia el signo), así que convendría una función auxiliar. <br> Si se llegara a intentar con otros valores seguiria el error por ejemplo 1e-3.|
 
 > La segunda es la que más nos interesa. Una herramienta suele no señalar la
 > duplicación de código, porque el programa funciona igual. Ustedes ya saben
@@ -157,6 +160,8 @@ Rectifiqué la información buscando en foros de internet y videos de Youtube, y
 Con ayuda de su consejo pude renderizar la escena del cubo, llegando al resultado de que las caras y sobra estan mejor iluminadas.
 
 Ejecuté pytest después de cada paso y todas pasan; al terminar generar_rayo eran 64 pruebas. Además comparé las direcciones de las esquinas de una imagen 2×2 con fov 90 contra la fórmula.
+
+Al ejecutar varias pruebas para ver como se comportaba iluminacion ya no se presentaban machas de sombras que no debian estar.
 
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. _"Lo revisamos"_ no es una verificación.
@@ -187,6 +192,8 @@ Ser más exhaustivo en la investigación acerca de herramientas de lenguajes de 
 
 Antes de escribir generar_rayo, calcularía a mano la dirección de un píxel con un ejemplo sencillo, para entender la fórmula antes de pasarla al código y no después.
 
+Investigar mas sobre como funcionan los tipos de datos y que problemas pueden llegar a tener en su implementacion para tomarlo en cuenta, ademas de otras cosas similares.
+
 ---
 
 ## Firma
@@ -198,7 +205,7 @@ Antes de escribir generar_rayo, calcularía a mano la dirección de un píxel co
 | -----------------------         | ---------------- |
 | Gustavo Botello Salcido         | 323177308        |
 | Aarón Cruz Escobar              | 323306287        |
-| Omar Díaz Aguilar               |                  |
+| Omar Díaz Aguilar               | 322012628        |
 | Lizeth Suemy Esquivel Izquierdo |                  |
 | Aranza López Juárez             | 318363550        |
 | Alfonso Góngora Barroso         | 323273888        |
